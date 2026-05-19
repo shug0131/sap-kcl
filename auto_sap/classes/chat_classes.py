@@ -163,7 +163,7 @@ class ClaudeChat:
         response = self.client.messages.create(
             model=self.model_name,
             max_tokens=self.max_tokens,
-            system=system_message,
+            system=[{"type": "text", "text": system_message, "cache_control": {"type": "ephemeral"}}],
             messages=[{"role": "user", "content": prompt}],
         )
         content = next(block.text for block in response.content if block.type == "text").strip()
@@ -237,7 +237,7 @@ class ClaudeChatAsync:
         response = await self.client.messages.create(
             model=self.model_name,
             max_tokens=self.max_tokens,
-            system=self.system_message,
+            system=[{"type": "text", "text": self.system_message, "cache_control": {"type": "ephemeral"}}],
             messages=[{"role": "user", "content": prompt}],
         )
         content = next(block.text for block in response.content if block.type == "text").strip()
