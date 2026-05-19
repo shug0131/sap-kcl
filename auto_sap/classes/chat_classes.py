@@ -22,7 +22,7 @@ class OpenAIChat:
     def get_response(
         self,
         prompt: str,
-        reasoning_effort: str = "minimal",
+        reasoning_effort: str = "low",
         verbosity: str = "low",
         system_message: str | None = None,
     ):
@@ -67,7 +67,7 @@ class OpenAIChat:
         sap_context: str,
         current_json: str,
         user_instruction: str,
-        reasoning_effort: str = "minimal",
+        reasoning_effort: str = "low",
         verbosity: str = "low",
         system_message: str | None = None,
     ) -> str:
@@ -100,7 +100,7 @@ class OpenAIChatAsync:
         self.system_message = system_message
         self.client = AsyncOpenAI(api_key=api_key)
 
-    async def get_response(self, prompt: str, reasoning_effort="minimal", verbosity="low"):
+    async def get_response(self, prompt: str, reasoning_effort="low", verbosity="low"):
         response = await self.client.responses.create(
             model=self.model_name,
             instructions=self.system_message,
@@ -154,7 +154,7 @@ class ClaudeChat:
     def get_response(
         self,
         prompt: str,
-        reasoning_effort: str = "minimal",
+        reasoning_effort: str = "low",
         verbosity: str = "low",
         system_message: str | None = None,
     ):
@@ -198,7 +198,7 @@ class ClaudeChat:
         sap_context: str,
         current_json: str,
         user_instruction: str,
-        reasoning_effort: str = "minimal",
+        reasoning_effort: str = "low",
         verbosity: str = "low",
         system_message: str | None = None,
     ) -> str:
@@ -233,7 +233,7 @@ class ClaudeChatAsync:
         self.max_tokens = max_tokens
         self.client = anthropic.AsyncAnthropic(api_key=api_key)
 
-    async def get_response(self, prompt: str, reasoning_effort="minimal", verbosity="low"):
+    async def get_response(self, prompt: str, reasoning_effort="low", verbosity="low"):
         response = await self.client.messages.create(
             model=self.model_name,
             max_tokens=self.max_tokens,

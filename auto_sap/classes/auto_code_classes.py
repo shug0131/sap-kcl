@@ -119,7 +119,7 @@ class AutoCodePipeline:
             for issue in metrics['issues']:
                 print(f"    - {issue}")
 
-        # Metadata (minimal for now)
+        # Metadata (low for now)
         result["metadata"] = {
             "extraction_timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
             "validation_enabled": self.validate,

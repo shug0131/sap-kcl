@@ -6,13 +6,13 @@ from auto_sap.prompts import prompts_06 as prompts_file
 from importlib.resources import files
 
 prompt_tasks = [
-    PromptRegister("title",                      "minimal", "low"),
-    PromptRegister("trial_acronym",              "minimal", "low"),
-    PromptRegister("primary_outcome_measures",   "minimal", "low"),
-    PromptRegister("secondary_outcome_measures", "minimal", "low"),
-    PromptRegister("timing_of_analysis",         "minimal", "low"),
-    PromptRegister("primary_analysis_model",     "minimal", "low"),
-    PromptRegister("secondary_analysis",         "minimal", "low"),
+    PromptRegister("title",                      "low", "low"),
+    PromptRegister("trial_acronym",              "low", "low"),
+    PromptRegister("primary_outcome_measures",   "low", "low"),
+    PromptRegister("secondary_outcome_measures", "low", "low"),
+    PromptRegister("timing_of_analysis",         "low", "low"),
+    PromptRegister("primary_analysis_model",     "low", "low"),
+    PromptRegister("secondary_analysis",         "low", "low"),
 ]
 
 simple_template = Template(
