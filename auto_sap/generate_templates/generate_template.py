@@ -89,7 +89,7 @@ def generate_template(template_path, template_name):
         system_message_function=prompts_file.system_message, 
         prompt_register=prompt_tasks,
         prompts_dictionary = prompts_file.PROMPTS_DICTIONARY,
-        template_name = "sapai_kcl_template_v0.2_clean.docx", 
+        template_name = template_name, 
         prompts_name = "v6, 04/12/2025"
     )
 
