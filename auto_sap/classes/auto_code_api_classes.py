@@ -118,6 +118,9 @@ class AutoCodeAPI:
     def get_template(self, type: str):
         response = self.get_("sap-template/", params={"type": type})
         return response
+
+    def log_user_action(self, action: str):
+        return self.post_(data={"action": action}, endpoint="user-action/")
     
     def get_variable_type_id(self, title):
         variable_types = self.get_("variable_type/")    
