@@ -5,7 +5,7 @@ def system_message(part_protocol):
 
     Only include in your response content that would be included in the specific section of a statistical analysis plan.
     
-    Be concice. Write analysis section in paragrpahs, only use bullet points where specified in the prompt.
+    Be concice. Write analysis section in paragrpahs, only use bullet points where specified in the prompt. Do not include an overall heading in the responses unless explicitly asked to.
     
     The protocol for the trial is:
      
