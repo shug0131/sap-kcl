@@ -114,6 +114,10 @@ class AutoCodeAPI:
     def get_methods(self):
         response = self.get_("method/")
         return response
+
+    def get_template(self, type: str):
+        response = self.get_("sap-template/", params={"type": type})
+        return response
     
     def get_variable_type_id(self, title):
         variable_types = self.get_("variable_type/")    
