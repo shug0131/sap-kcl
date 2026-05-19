@@ -33,7 +33,7 @@ class Template:
                 system_message=self.system_message_function(protocol_text),
                 api_key=api_key,
             )
-        else if provider == "openai":
+        elif provider == "openai":
             chat_bot = OpenAIChatAsync(
                 model_name=model,
                 system_message=self.system_message_function(protocol_text),
