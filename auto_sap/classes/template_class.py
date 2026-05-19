@@ -1,7 +1,7 @@
 from pathlib import Path
 from io import BytesIO
 from docxtpl import DocxTemplate
-from auto_sap.classes.chat_classes import OpenAIChat, OpenAIChatAsync
+from auto_sap.classes.chat_classes import ClaudeChatAsync, OpenAIChat, OpenAIChatAsync
 from auto_sap.classes.protocol_classes import Protocol
 from auto_sap.classes.auto_code_classes import AutoCodePipeline
 import asyncio
@@ -20,11 +20,25 @@ class Template:
         self.prompts_name = prompts_name
 
     async def get_sap_content_async(self, protocol_text, model="gpt-5-2025-08-07", api_key=None):
-        chat_bot = OpenAIChatAsync(
-            model_name=model,
-            system_message=self.system_message_function(protocol_text),
-            api_key=api_key,
-        )
+        if model.startswith("claude-"):
+            provider = "claude"
+        elif model.startswith("gpt-"):
+            provider = "openai"
+        else:
+            raise ValueError("Model name must start with 'claude-' or 'gpt-'.")
+
+        if provider == "claude":
+            chat_bot = ClaudeChatAsync(
+                model_name=model,
+                system_message=self.system_message_function(protocol_text),
+                api_key=api_key,
+            )
+        else if provider == "openai":
+            chat_bot = OpenAIChatAsync(
+                model_name=model,
+                system_message=self.system_message_function(protocol_text),
+                api_key=api_key,
+            )
         self.sap_content = await chat_bot.run_prompts_register(
             prompt_register=self.prompt_register,
             prompt_dictionary=self.prompts_dictionary,
