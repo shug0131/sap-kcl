@@ -392,7 +392,8 @@ class VariableExtractor(AutoCodeExtractor):
             "label": "Depression score (PHQ-9)",
             "variable": "phq9_total",
             "timepoints": [0, 1, 2],
-            "variable_type": "Continuous"
+            "variable_type": "Continuous",
+            "position": 0,
         }}
         ]
 
@@ -404,6 +405,7 @@ class VariableExtractor(AutoCodeExtractor):
         - Use aberviations and acronyms to ensure variable is less than 28 characters.
         - timepoints = list of timepoint values from above
         - variable_type = one of: Continuous, Binary, Categorical, Count, Time to event
+        - position = integer indicating the order of the variable in the SAP, starting at 0 for the first variable mentioned in the document. This is used to preserve the order of variables as they appear in the SAP.
         - Output ONLY the JSON array
         """
 
@@ -542,6 +544,7 @@ class VariableExtractor(AutoCodeExtractor):
             "variable_type",
             "timepoints",
             "primary_outcome",
+            "position",
         }
 
         errors: list[str] = []

@@ -383,8 +383,11 @@ class TrialCreator:
             tp_data_list.append(tp_data)
         return tp_data_list
     
-    def get_outcome_variables(self):
-        outcome_vars = self.api.get_("outcome_variable/", params = {"trial": self.trial_id})
+    def get_outcome_variables(self, primary = None):
+        params = {"trial": self.trial_id}
+        if primary is not None:
+            params["primary_outcome"] = primary
+        outcome_vars = self.api.get_("outcome_variable/", params = params)
         return outcome_vars
     
 
@@ -402,6 +405,7 @@ class TrialCreator:
             var = outcome["variable"]
             tp_value = m["timepoint"]["value"]
             is_primary = m.get("primary_outcome", False)
+            position = m.get("position", 0)
 
             key = (var, is_primary)
             if key not in grouped:
@@ -411,13 +415,14 @@ class TrialCreator:
                     "variable_type": next((item['title'] for item in variable_types if item['id'] == outcome['variable_type']), None),
                     "timepoints": [],
                     "primary_outcome": is_primary,
+                    "position": position,
                 }
             grouped[key]["timepoints"].append(tp_value)
 
         return list(grouped.values())
     
-    def get_processed_measures(self):
-        measures = self.get_outcome_variables()
+    def get_processed_measures(self, primary = None):
+        measures = self.get_outcome_variables(primary = primary)
         processed_measures = self.extract_measure_fields(measures)
         return processed_measures
     
