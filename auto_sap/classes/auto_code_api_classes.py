@@ -195,8 +195,7 @@ class TrialCreator:
             "trial": self.trial_id
         }
 
-        print("Adding SAP JSON to trial...")
-        print(data)
+  
 
         response = self.api.post_(endpoint = "sap_json/", data = data)
         return response
@@ -509,6 +508,25 @@ class TrialCreator:
         raw_analyses = self.api.get_(endpoint = f"analysis/?trial={self.trial_id}")
         processed_analyses = self.extract_processed_analysis(raw_analyses)
         return processed_analyses
+
+    def get_processed_analyses_with_labels(self):
+        analyses = self.get_processed_analyses()
+
+        timepoints = self.get_timepoints()
+        tp_value_to_label = {tp["value"]: tp["label"] for tp in timepoints}
+
+        measures = self.api.get_(endpoint="measure/")
+        variable_to_label = {m["variable"]: m["label"] for m in measures}
+
+        result = []
+        for a in analyses:
+            result.append({
+                "method": a["method"],
+                "outcome_label": variable_to_label.get(a["outcome_variable"], a["outcome_variable"]),
+                "timepoints": [tp_value_to_label.get(tp, tp) for tp in a["timepoints"]],
+                "covariates": [variable_to_label.get(c, c) for c in a.get("covariates", [])],
+            })
+        return result
 
     def get_analysis_validator_args(self):
         methods = self.api.get_(endpoint = "method")
