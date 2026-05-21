@@ -5,6 +5,13 @@ from auto_sap.classes.sap_content_updater import SAPContentUpdater
 # Set up connection to auto_code API.
 # Only set dev=True if you have access to a local development server.
 # The API class looks for an environment variable named AUTOCODE_API_TOKEN_DEV or AUTOCODE_API_TOKEN_PROD.
+
+run_timpoints = False
+run_primary_outcomes = False
+run_secondary_outcomes = True
+run_analysis_methods = False 
+
+
 dev_flag = False
 trial_id = 20 # use trial 17 for dev, trial 20 for prod
 api = AutoCodeAPI(dev = dev_flag)
@@ -18,8 +25,10 @@ trial_manager = TrialCreator(api, trial_id = trial_id)
 
 # --- LLM setup ---
 # OpenAIChat uses the OPENAI_API_KEY environment variable automatically.
-chat_bot = OpenAIChat()
-
+chat_bot = OpenAIChat(
+    model_name = "gpt-5.4-mini", 
+    system_message = "You are an assistant that helps update sections of a Statistical Analysis Plan (SAP) based on clinical trial information. You take the current SAP content and trial details to generate updated content for specific sections of the SAP.",
+        )
 # --- Instantiate the SAPContentUpdater ---
 updater = SAPContentUpdater(trial_manager=trial_manager, chat_bot=chat_bot)
 
@@ -33,25 +42,29 @@ def _print_field(field: str, old: str, new: str):
     print(f"  NEW: {new}")
 
 # --- Update each content field individually ---
-field = "follow_up_timepoints"
-old = sap.get(field, "")
-updater.update_follow_up_timepoints(sap)
-_print_field(field, old, sap[field])
+if run_timpoints:
+    field = "follow_up_timepoints"
+    old = sap.get(field, "")
+    updater.update_follow_up_timepoints(sap)
+    _print_field(field, old, sap[field])
 
-field = "primary_outcome_measures"
-old = sap.get(field, "")
-updater.update_primary_outcome_measures(sap)
-_print_field(field, old, sap[field])
+if run_primary_outcomes:
+    field = "primary_outcome_measures"
+    old = sap.get(field, "")
+    updater.update_primary_outcome_measures(sap)
+    _print_field(field, old, sap[field])
 
-field = "secondary_outcome_measures"
-old = sap.get(field, "")
-updater.update_secondary_outcome_measures(sap)
-_print_field(field, old, sap[field])
+if run_secondary_outcomes:
+    field = "secondary_outcome_measures"
+    old = sap.get(field, "")
+    updater.update_secondary_outcome_measures(sap)
+    _print_field(field, old, sap[field])
 
-field = "analysis_methods"
-old = sap.get(field, "")
-updater.update_analysis_methods(sap)
-_print_field(field, old, sap[field])
+if run_analysis_methods:
+    field = "analysis_methods"
+    old = sap.get(field, "")
+    updater.update_analysis_methods(sap)
+    _print_field(field, old, sap[field])
 
 # --- Save the updated SAP back to the API ---
 
