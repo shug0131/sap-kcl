@@ -97,6 +97,7 @@ This text is extracted from the protocol and should be used for additional conte
 Instructions:
 - For outcome, write a single paragraph that includes: specification of the outcome, and the timepoints at which it is measured (use timepoint labels, not values).
 - Example format "Outcome, measured using [specific measure scale] (label from database), at [timepoint label], [timepoint label], and [timepoint label]."
+- Do not include the variable name from the database; only use the label.
 - Write each outcome as a separate paragraph.
 - Present outcomes in the order they appear in the database list above.
 - Use the additional information to provide a richer description of the outcome measure, but do not contradict the database list above in terms of which outcomes are included. 
