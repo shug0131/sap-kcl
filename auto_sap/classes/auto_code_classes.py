@@ -389,11 +389,11 @@ class VariableExtractor(AutoCodeExtractor):
         Return a JSON array in this EXACT format:
         [
         {{
+            "position": 0,
             "label": "Depression score (PHQ-9)",
             "variable": "phq9_total",
             "timepoints": [0, 1, 2],
             "variable_type": "Continuous",
-            "position": 0,
         }}
         ]
 

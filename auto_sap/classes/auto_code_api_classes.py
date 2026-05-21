@@ -410,12 +410,12 @@ class TrialCreator:
             key = (var, is_primary)
             if key not in grouped:
                 grouped[key] = {
+                    "position": position,
                     "label": outcome["label"],
                     "variable": var,
                     "variable_type": next((item['title'] for item in variable_types if item['id'] == outcome['variable_type']), None),
                     "timepoints": [],
                     "primary_outcome": is_primary,
-                    "position": position,
                 }
             grouped[key]["timepoints"].append(tp_value)
 
