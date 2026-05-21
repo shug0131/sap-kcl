@@ -59,21 +59,29 @@ class SAPContentUpdater:
 
 # Instructions
         - For each timepoint in the Timpoint list above, write a concise description of the timepoint. Place each timepoint description on a new line, in the same order as the timepoints are listed above.
-        - Write in complete sentences and give full descriptions of each timepoint using the provided protocol-based descriptions as additional context where available.
         - Do not use bullet points or dashes to introduce new lines.
         - Do not add additional line breaks between timepoints
         - Be concise.
         - Do not invent information not present in the data provided.
-        - Do not include details on visit windows."""
+        - Do not include details on visit windows.
+        - Do not indicate which timepoint is primary or secondary
+        
+# Examples
+Baseline
+12 Weeks post-randomisation
+24 Weeks post-randomisation
+6 months post-randomisation
+1 year post-randomisation
+"""
         return self._get_response(prompt).strip()
 
-    def _generate_outcomes_text(self, measures: list, timepoints: list, existing_content: str) -> tuple[str, str]:
+    def _generate_outcomes_text(self, measures: list, timepoints: list, existing_content: str) -> str:
         timepoint_labels = {tp["value"]: tp["label"] for tp in timepoints}
         existing_section = (
             f"\nExisting SAP text (use as the source of truth for which outcomes are primary and which are secondary):\n{existing_content}\n"
             if existing_content else ""
         )
-        prompt = f"""Write descriptions of the primary and secondary outcome measures for a clinical trial SAP.
+        prompt = f"""Write descriptions of the outcome measures for a clinical trial statsistical analysis plan.
 
 The following outcome variables have been extracted from the trial database and should be used as the source of truth.:
 {json.dumps(measures, indent=2)}
@@ -84,24 +92,13 @@ Timepoint reference (value → label):
 
 This text is extracted from the protocol and should be used for additional context on the outcome measures, but the database list above is the source of truth for which outcomes are included and which is primary vs secondary:
 {existing_section}
-Return a JSON object:
-{{
-  "primary_outcome_measures": "<description of the primary outcome(s)>",
-  "secondary_outcome_measures": "<description of the secondary outcomes>"
-}}
 
-Guidelines for primary_outcome_measures:
-- Use the `primary_outcome` field on each outcome object to determine which are primary and which are secondary. If the field is absent, fall back to the existing SAP text, or treat the first outcome in the database list as primary.
-- For each primary outcome, write a single paragraph that includes: specification of the outcome (what is being measured), the variable type, and the timepoint for which the primary outcome is defined, naming the timpepoint with its label.
 
-Guidelines for secondary_outcome_measures:
-- For each secondary outcome, write a single paragraph that includes: specification of the outcome, the variable type, and the timepoints at which it is measured (use timepoint labels, not values).
+Instructions:
+- For outcome, write a single paragraph that includes: specification of the outcome, the variable type, and the timepoints at which it is measured (use timepoint labels, not values).
 - Write each outcome as a separate paragraph.
 - If there is only one outcome in total, leave secondary_outcome_measures as an empty string.
 - P resent secondary outcomes in the same order as they are given in the protocol extract.
-
-
-Guidelines for primary and secondary outcomes:
 - Use the additional information to provide a richer description of the outcome measure, but do not contradict the database list above in terms of which outcomes are included. Where it is not obvious, include the label in brackets after defining the outcome.
 - For outcomes measured at multiple timepoints, only describe the primary outcome timepoint in the primary outcome section; describe additional timepoints for that outcome in the secondary outcome section.
 - Do not mention assessments at baseline in the outcome description.
@@ -110,26 +107,10 @@ Guidelines for primary and secondary outcomes:
 - Be concise.
 
 
-Output ONLY the JSON object, no markdown."""
+Output the outcome descriptions only, no headers, no markdown."""
 
-        response = self._get_response(prompt).strip()
-        cleaned = response
-        if cleaned.startswith("```json"):
-            cleaned = cleaned[7:]
-        if cleaned.startswith("```"):
-            cleaned = cleaned[3:]
-        if cleaned.endswith("```"):
-            cleaned = cleaned[:-3]
-        cleaned = cleaned.strip()
+        return self._get_response(prompt).strip()
 
-        try:
-            parsed = json.loads(cleaned)
-            return (
-                parsed.get("primary_outcome_measures", ""),
-                parsed.get("secondary_outcome_measures", ""),
-            )
-        except json.JSONDecodeError:
-            return response, ""
 
     def _generate_analysis_methods_text(self, analyses: list, methods: list) -> str:
         method_lookup = {
@@ -190,20 +171,20 @@ Guidelines:
     def update_primary_outcome_measures(self, sap_json: dict) -> dict:
         """Regenerate the primary_outcome_measures field in sap_json and return it."""
         timepoints = self.trial_manager.get_timepoints()
-        measures = self.trial_manager.get_processed_measures()
+        measures = self.trial_manager.get_processed_measures(primary = True)    
         existing_content = self._get_variable_content(sap_json)
         print("Generating primary_outcome_measures...")
-        primary, _ = self._generate_outcomes_text(measures, timepoints, existing_content)
+        primary = self._generate_outcomes_text(measures, timepoints, existing_content)
         sap_json["primary_outcome_measures"] = primary
         return sap_json
 
     def update_secondary_outcome_measures(self, sap_json: dict) -> dict:
         """Regenerate the secondary_outcome_measures field in sap_json and return it."""
         timepoints = self.trial_manager.get_timepoints()
-        measures = self.trial_manager.get_processed_measures()
+        measures = self.trial_manager.get_processed_measures(primary = False)
         existing_content = self._get_variable_content(sap_json)
         print("Generating secondary_outcome_measures...")
-        _, secondary = self._generate_outcomes_text(measures, timepoints, existing_content)
+        secondary = self._generate_outcomes_text(measures, timepoints, existing_content)
         sap_json["secondary_outcome_measures"] = secondary
         return sap_json
 
