@@ -1,463 +1,456 @@
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Instrument+Serif:ital@0;1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-.sl * { margin: 0; padding: 0; box-sizing: border-box; }
+.sl, .sl * { margin: 0; padding: 0; box-sizing: border-box; }
+
 .sl {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    color: #111;
-    line-height: 1.7;
-    background: #fafafa;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: #1a1a1a;
+    line-height: 1.6;
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
+
+.sl a { color: #2d6a4f; text-decoration: none; }
+.sl a:hover { text-decoration: underline; }
+
+.sl-container {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* ── Hero ─────────────────────────────────────────────────────────────── */
 
 .sl-hero {
     text-align: center;
-    padding: 5rem 2rem 4rem;
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(180deg, #f0faf4 0%, #fafafa 100%);
+    padding: 5.5rem 2rem 3.5rem;
 }
 
-.sl-hero::before {
-    content: '';
-    position: absolute;
-    top: -300px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 900px;
-    height: 900px;
-    background: radial-gradient(circle, rgba(45,106,79,0.07) 0%, transparent 65%);
-    pointer-events: none;
-}
-
-.sl-hero-inner {
-    position: relative;
-    z-index: 1;
-    max-width: 720px;
-    margin: 0 auto;
-}
+.sl-hero-inner { max-width: 720px; margin: 0 auto; }
 
 .sl-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.3rem 1rem;
+    display: inline-block;
+    padding: 0.3rem 0.85rem;
     background: #fff;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #d1d5db;
     border-radius: 100px;
     font-size: 0.72rem;
     font-weight: 600;
-    color: #2d6a4f;
-    letter-spacing: 0.06em;
+    color: #4b5563;
+    letter-spacing: 0.05em;
     margin-bottom: 2rem;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
 }
 
 .sl-chip-dot {
+    display: inline-block;
     width: 6px;
     height: 6px;
     border-radius: 50%;
     background: #2d6a4f;
+    margin-right: 0.5rem;
+    vertical-align: middle;
 }
 
 .sl-hero h1 {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: clamp(2.6rem, 5.5vw, 4rem);
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.035em;
+    font-size: clamp(2.1rem, 4.4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
     color: #111;
-    margin-bottom: 1.2rem;
+    margin-bottom: 1rem;
 }
 
-.sl-hero h1 span { color: #2d6a4f; }
-
 .sl-tagline {
-    font-family: 'Instrument Serif', serif;
-    font-size: 1.5rem;
-    font-style: italic;
+    font-size: 1rem;
     color: #2d6a4f;
-    margin-bottom: 1rem;
-    letter-spacing: -0.01em;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
 }
 
 .sl-hero-sub {
     font-size: 1.05rem;
-    color: #6b7280;
-    max-width: 520px;
+    color: #4b5563;
+    max-width: 580px;
     margin: 0 auto;
-    line-height: 1.8;
+    line-height: 1.65;
 }
 
-.sl-trust {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 2.5rem;
-    padding: 2rem 2rem 0;
-    flex-wrap: wrap;
-}
-
-.sl-trust-label {
-    font-size: 0.68rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: #9ca3af;
-}
-
-.sl-trust-item {
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: #d1d5db;
-    letter-spacing: 0.02em;
-}
+/* ── Inline stats row ─────────────────────────────────────────────────── */
 
 .sl-stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    max-width: 800px;
-    margin: 3rem auto 0;
-    gap: 1px;
-    background: #e5e7eb;
-    border-radius: 16px;
-    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 3.5rem;
+    padding: 3rem 2rem 0;
+    max-width: 720px;
+    margin: 0 auto;
 }
 
-.sl-stat {
-    background: #fff;
-    padding: 1.8rem 1rem;
-    text-align: center;
-}
+.sl-stat { text-align: center; }
 
 .sl-stat-num {
-    font-size: 2rem;
-    font-weight: 800;
-    color: #2d6a4f;
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: -0.02em;
     line-height: 1;
-    margin-bottom: 0.25rem;
-    letter-spacing: -0.03em;
 }
 
 .sl-stat-label {
-    font-size: 0.7rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #9ca3af;
+    font-size: 0.72rem;
+    color: #6b7280;
+    font-weight: 500;
+    margin-top: 0.4rem;
+    letter-spacing: 0.03em;
 }
 
+/* ── Validated-with bar ───────────────────────────────────────────────── */
+
+.sl-trust {
+    margin-top: 3rem;
+    padding: 1.25rem 2rem;
+    border-top: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+    background: #fafafa;
+    text-align: center;
+    font-size: 0.82rem;
+    color: #6b7280;
+}
+
+.sl-trust-label {
+    font-weight: 600;
+    color: #4b5563;
+    margin-right: 1rem;
+}
+
+.sl-trust-item {
+    display: inline-block;
+    margin: 0 0.4rem;
+    color: #1a1a1a;
+    font-weight: 500;
+}
+
+.sl-trust-sep {
+    display: inline-block;
+    margin: 0 0.4rem;
+    color: #d1d5db;
+}
+
+/* ── Generic sections ─────────────────────────────────────────────────── */
+
 .sl-section {
-    padding: 5rem 2rem;
-    max-width: 960px;
+    padding: 4.5rem 2rem;
+    max-width: 880px;
     margin: 0 auto;
 }
 
+.sl-section + .sl-section { border-top: 1px solid #f0f0f0; }
+
 .sl-eyebrow {
-    font-size: 0.68rem;
-    font-weight: 700;
+    font-size: 0.7rem;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.12em;
     color: #2d6a4f;
-    margin-bottom: 0.6rem;
+    margin-bottom: 0.75rem;
 }
 
 .sl-h2 {
-    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-    font-weight: 800;
-    line-height: 1.15;
-    letter-spacing: -0.03em;
-    margin-bottom: 0.8rem;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.85rem;
+    color: #111;
 }
 
 .sl-sub {
     font-size: 1rem;
-    color: #6b7280;
-    max-width: 560px;
-    line-height: 1.8;
+    color: #4b5563;
+    max-width: 600px;
+    line-height: 1.65;
 }
+
+/* ── Challenge cards ──────────────────────────────────────────────────── */
 
 .sl-cards {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 1rem;
+    gap: 0;
     margin-top: 2.5rem;
+    border-top: 1px solid #e5e7eb;
 }
 
 .sl-card {
-    padding: 2rem;
-    background: #fff;
-    border-radius: 14px;
-    border: 1px solid #f0f0f0;
-    transition: all 0.3s ease;
+    padding: 1.75rem 1.5rem 1.75rem 0;
+    border-bottom: 1px solid #e5e7eb;
 }
 
-.sl-card:hover {
-    border-color: #d1fae5;
-    box-shadow: 0 8px 30px rgba(45,106,79,0.06);
-    transform: translateY(-2px);
+.sl-card:nth-child(odd) {
+    border-right: 1px solid #e5e7eb;
+    padding-right: 2rem;
 }
 
-.sl-card-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 9px;
-    background: #f0faf4;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1rem;
-    margin-bottom: 0.8rem;
+.sl-card:nth-child(even) { padding-left: 2rem; }
+
+.sl-card-tag {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     color: #2d6a4f;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
 }
 
-.sl-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.3rem; }
-.sl-card p { font-size: 0.85rem; color: #6b7280; line-height: 1.7; }
-
-.sl-steps-section {
-    background: #fff;
-    border-top: 1px solid #f0f0f0;
-    border-bottom: 1px solid #f0f0f0;
+.sl-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: #111;
 }
+
+.sl-card p {
+    font-size: 0.9rem;
+    color: #4b5563;
+    line-height: 1.6;
+}
+
+/* ── How-it-works steps ───────────────────────────────────────────────── */
 
 .sl-steps {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
+    gap: 2.5rem;
     margin-top: 2.5rem;
 }
 
-.sl-step { position: relative; padding: 0; }
-
-.sl-step-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    background: #2d6a4f;
-    color: #fff;
-    font-size: 0.75rem;
+.sl-step-num {
+    font-size: 0.78rem;
     font-weight: 700;
-    margin-bottom: 1rem;
+    color: #2d6a4f;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.75rem;
 }
 
-.sl-step h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.3rem; }
-.sl-step p { font-size: 0.85rem; color: #6b7280; line-height: 1.7; }
+.sl-step h3 {
+    font-size: 0.98rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: #111;
+}
+
+.sl-step p {
+    font-size: 0.9rem;
+    color: #4b5563;
+    line-height: 1.6;
+}
+
+/* ── Validation results ───────────────────────────────────────────────── */
 
 .sl-results {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
+    gap: 0;
     margin-top: 2.5rem;
+    border-top: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
 }
 
 .sl-result {
-    padding: 1.8rem 1.2rem;
-    background: #fff;
-    border-radius: 14px;
-    border: 1px solid #f0f0f0;
-    text-align: center;
+    padding: 1.75rem 1rem;
+    text-align: left;
+    border-right: 1px solid #e5e7eb;
 }
 
+.sl-result:last-child { border-right: none; }
+
 .sl-result-num {
-    font-size: 2.2rem;
-    font-weight: 800;
-    color: #2d6a4f;
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: -0.02em;
     line-height: 1;
-    margin-bottom: 0.3rem;
-    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
 }
 
 .sl-result-label {
-    font-size: 0.68rem;
-    font-weight: 700;
+    font-size: 0.7rem;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #9ca3af;
-    margin-bottom: 0.4rem;
+    color: #2d6a4f;
+    margin-bottom: 0.3rem;
 }
 
-.sl-result-desc { font-size: 0.78rem; color: #9ca3af; line-height: 1.5; }
+.sl-result-desc {
+    font-size: 0.8rem;
+    color: #6b7280;
+    line-height: 1.5;
+}
+
+/* ── Quote ────────────────────────────────────────────────────────────── */
 
 .sl-quote {
     margin-top: 3rem;
-    padding: 2.5rem;
-    background: #f0faf4;
-    border-radius: 16px;
-    position: relative;
+    padding: 0.25rem 0 0.25rem 1.5rem;
+    border-left: 3px solid #2d6a4f;
 }
 
 .sl-quote p {
-    font-family: 'Instrument Serif', serif;
-    font-size: 1.25rem;
-    font-style: italic;
-    color: #1a1a2e;
-    line-height: 1.7;
+    font-size: 1.1rem;
+    color: #1a1a1a;
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
     max-width: 640px;
 }
 
 .sl-quote-attr {
-    margin-top: 0.8rem;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-style: normal !important;
-    font-size: 0.8rem;
+    font-size: 0.82rem !important;
     color: #6b7280;
-    font-weight: 600;
+    font-weight: 500;
 }
 
-.sl-team-section {
-    background: #111;
-    color: #fff;
-    padding: 5rem 2rem;
+/* ── Team ─────────────────────────────────────────────────────────────── */
+
+.sl-team {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem 2.5rem;
+    margin-top: 2rem;
 }
 
-.sl-team-inner {
-    max-width: 960px;
-    margin: 0 auto;
-    text-align: center;
-}
-
-.sl-team-section .sl-eyebrow { color: #95d5b2; }
-.sl-team-section .sl-h2 { color: #fff; }
-.sl-team-section .sl-sub { color: rgba(255,255,255,0.45); margin: 0 auto; }
-
-.sl-team-grid {
+.sl-team-member {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-top: 2.5rem;
-    justify-content: center;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 0.92rem;
 }
 
-.sl-member {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.45rem 1rem 0.45rem 0.45rem;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 100px;
-    transition: all 0.25s;
-}
+.sl-team-name { color: #111; font-weight: 500; }
+.sl-team-role { color: #6b7280; font-size: 0.82rem; }
 
-.sl-member:hover {
-    background: rgba(255,255,255,0.1);
-    border-color: rgba(149,213,178,0.25);
-    transform: translateY(-1px);
-}
-
-.sl-m-av {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #2d6a4f, #40916c);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: #fff;
-    flex-shrink: 0;
-}
-
-.sl-m-info h4 { font-size: 0.75rem; font-weight: 600; color: #fff; line-height: 1.2; }
-.sl-m-info p { font-size: 0.62rem; color: rgba(255,255,255,0.4); line-height: 1.2; }
+/* ── Footer ───────────────────────────────────────────────────────────── */
 
 .sl-footer {
-    text-align: center;
+    margin-top: 1rem;
     padding: 2rem;
-    font-size: 0.75rem;
-    color: #9ca3af;
-    border-top: 1px solid #f0f0f0;
+    border-top: 1px solid #e5e7eb;
+    text-align: center;
+    font-size: 0.82rem;
+    color: #6b7280;
 }
 
-.sl-footer a { color: #2d6a4f; text-decoration: none; }
+/* ── Mobile ───────────────────────────────────────────────────────────── */
 
 @media (max-width: 768px) {
-    .sl-stats { grid-template-columns: repeat(2, 1fr); }
+    .sl-hero { padding: 3.5rem 1.5rem 2.5rem; }
+    .sl-section { padding: 3rem 1.5rem; }
     .sl-cards { grid-template-columns: 1fr; }
-    .sl-steps { grid-template-columns: 1fr; }
-    .sl-results { grid-template-columns: 1fr 1fr; }
+    .sl-card:nth-child(odd) { border-right: none; padding-right: 0; }
+    .sl-card:nth-child(even) { padding-left: 0; }
+    .sl-steps { grid-template-columns: 1fr; gap: 1.75rem; }
+    .sl-results { grid-template-columns: repeat(2, 1fr); }
+    .sl-result:nth-child(2) { border-right: none; }
+    .sl-result:nth-child(1), .sl-result:nth-child(2) { border-bottom: 1px solid #e5e7eb; }
+    .sl-team { grid-template-columns: 1fr; gap: 0; }
+    .sl-stats { gap: 2rem; }
 }
 </style>
 
 <div class="sl">
+
+    <!-- ── Hero ─────────────────────────────────────────────────────── -->
+
     <div class="sl-hero">
         <div class="sl-hero-inner">
-            <div class="sl-chip"><span class="sl-chip-dot"></span> Developed by King's College London Clinical Trials Unit</div>
+            <div class="sl-chip"><span class="sl-chip-dot"></span>Developed by King's College London Clinical Trials Unit</div>
             <h1>Statistical Analysis Plans,<br>in Minutes</h1>
             <div class="sl-tagline">Drafted by AI. Refined by you.</div>
             <p class="sl-hero-sub">SAPAI generates statistical analysis plans directly from clinical trial protocols. Every output has been validated for accuracy by independent trial statisticians across nine real world trials.</p>
+        </div>
 
-            <div class="sl-stats">
-                <div class="sl-stat"><div class="sl-stat-num">80%+</div><div class="sl-stat-label">Accuracy</div></div>
-                <div class="sl-stat"><div class="sl-stat-num">9</div><div class="sl-stat-label">Trials</div></div>
-                <div class="sl-stat"><div class="sl-stat-num">3</div><div class="sl-stat-label">LLMs</div></div>
-                <div class="sl-stat"><div class="sl-stat-num">27</div><div class="sl-stat-label">SAPs Generated</div></div>
-            </div>
+        <div class="sl-stats">
+            <div class="sl-stat"><div class="sl-stat-num">80%+</div><div class="sl-stat-label">Accuracy</div></div>
+            <div class="sl-stat"><div class="sl-stat-num">9</div><div class="sl-stat-label">Trials</div></div>
+            <div class="sl-stat"><div class="sl-stat-num">3</div><div class="sl-stat-label">LLMs</div></div>
+            <div class="sl-stat"><div class="sl-stat-num">27</div><div class="sl-stat-label">SAPs Generated</div></div>
         </div>
     </div>
+
+    <!-- ── Validated-with bar ───────────────────────────────────────── -->
 
     <div class="sl-trust">
         <span class="sl-trust-label">Validated with</span>
         <span class="sl-trust-item">OpenAI GPT 5</span>
+        <span class="sl-trust-sep">·</span>
         <span class="sl-trust-item">Anthropic Claude Sonnet 4</span>
+        <span class="sl-trust-sep">·</span>
         <span class="sl-trust-item">Google Gemini 2.5 Pro</span>
     </div>
+
+    <!-- ── The Challenge ────────────────────────────────────────────── -->
 
     <div class="sl-section">
         <div class="sl-eyebrow">The Challenge</div>
         <h2 class="sl-h2">SAPs are essential,<br>but writing them is slow</h2>
         <p class="sl-sub">Statistical analysis plans are central to the credibility of randomised clinical trials, yet they remain cognitively demanding and time consuming to produce.</p>
+
         <div class="sl-cards">
             <div class="sl-card">
-                <div class="sl-card-icon">&#9888;</div>
+                <div class="sl-card-tag">Time pressure</div>
                 <h3>Resource Intensive</h3>
                 <p>SAPs must be written prior to unblinded data review, typically before the first Data Monitoring Committee meeting.</p>
             </div>
             <div class="sl-card">
-                <div class="sl-card-icon">&#10003;</div>
+                <div class="sl-card-tag">Trial integrity</div>
                 <h3>Critical for Credibility</h3>
                 <p>They eliminate discretionary analytic decisions, provide a specification for coding, and support transparent reporting.</p>
             </div>
             <div class="sl-card">
-                <div class="sl-card-icon">&#9881;</div>
+                <div class="sl-card-tag">Guidance</div>
                 <h3>Highly Structured</h3>
                 <p>JAMA guidance outlines requirements covering analysis populations, model specifications, multiplicity, and sensitivity analyses.</p>
             </div>
             <div class="sl-card">
-                <div class="sl-card-icon">&#9733;</div>
+                <div class="sl-card-tag">Opportunity</div>
                 <h3>AI Opportunity</h3>
                 <p>LLMs accelerate drafting of descriptive sections, freeing statisticians for complex methodological decisions.</p>
             </div>
         </div>
     </div>
 
-    <div class="sl-steps-section">
-        <div class="sl-section">
-            <div class="sl-eyebrow">How It Works</div>
-            <h2 class="sl-h2">Protocol to code<br>in three steps</h2>
-            <p class="sl-sub">SAPAI walks you through a structured workflow, using AI to extract trial details and generate both documentation and executable analysis scripts.</p>
-            <div class="sl-steps">
-                <div class="sl-step">
-                    <div class="sl-step-badge">1</div>
-                    <h3>Upload Protocol</h3>
-                    <p>Upload your trial protocol as PDF, DOCX, or text. AI extracts design, endpoints, randomisation, and sample size.</p>
-                </div>
-                <div class="sl-step">
-                    <div class="sl-step-badge">2</div>
-                    <h3>Define &amp; Refine</h3>
-                    <p>Review and edit AI suggested timepoints, outcome measures, and statistical analyses. You stay in control at every step.</p>
-                </div>
-                <div class="sl-step">
-                    <div class="sl-step-badge">3</div>
-                    <h3>Generate Outputs</h3>
-                    <p>Download a draft SAP as Word and a ZIP with executable R or Python analysis code, ready for your trial.</p>
-                </div>
+    <!-- ── How it works ─────────────────────────────────────────────── -->
+
+    <div class="sl-section">
+        <div class="sl-eyebrow">How It Works</div>
+        <h2 class="sl-h2">Protocol to code<br>in three steps</h2>
+        <p class="sl-sub">SAPAI walks you through a structured workflow, using AI to extract trial details and generate both documentation and executable analysis scripts.</p>
+
+        <div class="sl-steps">
+            <div class="sl-step">
+                <div class="sl-step-num">STEP 01</div>
+                <h3>Upload Protocol</h3>
+                <p>Upload your trial protocol as PDF, DOCX, or text. AI extracts design, endpoints, randomisation, and sample size.</p>
+            </div>
+            <div class="sl-step">
+                <div class="sl-step-num">STEP 02</div>
+                <h3>Define &amp; Refine</h3>
+                <p>Review and edit AI suggested timepoints, outcome measures, and statistical analyses. You stay in control at every step.</p>
+            </div>
+            <div class="sl-step">
+                <div class="sl-step-num">STEP 03</div>
+                <h3>Generate Outputs</h3>
+                <p>Download a draft SAP as Word and a ZIP with executable R or Python analysis code, ready for your trial.</p>
             </div>
         </div>
     </div>
+
+    <!-- ── Validation ───────────────────────────────────────────────── -->
 
     <div class="sl-section">
         <div class="sl-eyebrow">Validation</div>
@@ -476,12 +469,12 @@
                 <div class="sl-result-desc">Modelling, sensitivity</div>
             </div>
             <div class="sl-result">
-                <div class="sl-result-num">p=0.60</div>
+                <div class="sl-result-num">p=0.79</div>
                 <div class="sl-result-label">Cross Model</div>
                 <div class="sl-result-desc">No difference between LLMs</div>
             </div>
             <div class="sl-result">
-                <div class="sl-result-num" style="font-size:1.2rem;line-height:1.3;">Human<br>in Loop</div>
+                <div class="sl-result-num">Human</div>
                 <div class="sl-result-label">Key Insight</div>
                 <div class="sl-result-desc">Expert oversight essential</div>
             </div>
@@ -493,31 +486,34 @@
         </div>
     </div>
 
-    <div class="sl-team-section">
-        <div class="sl-team-inner">
-            <div class="sl-eyebrow">Team</div>
-            <h2 class="sl-h2">Department of Biostatistics<br>&amp; Health Informatics</h2>
-            <p class="sl-sub">King's College London &middot; Institute of Psychiatry, Psychology &amp; Neuroscience</p>
+    <!-- ── Team ─────────────────────────────────────────────────────── -->
 
-            <div class="sl-team-grid">
-                <div class="sl-member"><div class="sl-m-av">GF</div><div class="sl-m-info"><h4>Gordon Forbes</h4><p>Statistician, Lead</p></div></div>
-                <div class="sl-member"><div class="sl-m-av">HJ</div><div class="sl-m-info"><h4>Hassan Jafari</h4><p>Statistician</p></div></div>
-                <div class="sl-member"><div class="sl-m-av">PC</div><div class="sl-m-info"><h4>Petrina Chu</h4><p>Statistician</p></div></div>
-                <div class="sl-member"><div class="sl-m-av">ML</div><div class="sl-m-info"><h4>Maximin Lange</h4><p>Postdoctoral Researcher</p></div></div>
-                <div class="sl-member"><div class="sl-m-av">FM</div><div class="sl-m-info"><h4>Francesca Maher</h4><p>Statistician</p></div></div>
-                <div class="sl-member"><div class="sl-m-av">CG</div><div class="sl-m-info"><h4>Callum Glen</h4><p>Statistician</p></div></div>
-                <div class="sl-member"><div class="sl-m-av">OP</div><div class="sl-m-info"><h4>Oliver Pearson</h4><p>Statistician</p></div></div>
-                <div class="sl-member"><div class="sl-m-av">CB</div><div class="sl-m-info"><h4>Ciel Burges</h4><p>Statistician</p></div></div>
-                <div class="sl-member"><div class="sl-m-av">LM</div><div class="sl-m-info"><h4>Louise MacGregor</h4><p>Statistician</p></div></div>
-                <div class="sl-member"><div class="sl-m-av">MM</div><div class="sl-m-info"><h4>Meredith Martyn</h4><p>Statistician</p></div></div>
-                <div class="sl-member"><div class="sl-m-av">KG</div><div class="sl-m-info"><h4>Kimberley Goldsmith</h4><p>Statistician</p></div></div>
-                <div class="sl-member"><div class="sl-m-av">RE</div><div class="sl-m-info"><h4>Richard Emsley</h4><p>Professor of Medical Statistics</p></div></div>
-                <div class="sl-member"><div class="sl-m-av">BC</div><div class="sl-m-info"><h4>Ben Carter</h4><p>Professor of Medical Statistics</p></div></div>
-            </div>
+    <div class="sl-section">
+        <div class="sl-eyebrow">Team</div>
+        <h2 class="sl-h2">Department of Biostatistics<br>&amp; Health Informatics</h2>
+        <p class="sl-sub">King's College London &middot; Institute of Psychiatry, Psychology &amp; Neuroscience</p>
+
+        <div class="sl-team">
+            <div class="sl-team-member"><span class="sl-team-name">Gordon Forbes</span><span class="sl-team-role">Statistician, Lead</span></div>
+            <div class="sl-team-member"><span class="sl-team-name">Hassan Jafari</span><span class="sl-team-role">Statistician</span></div>
+            <div class="sl-team-member"><span class="sl-team-name">Petrina Chu</span><span class="sl-team-role">Statistician</span></div>
+            <div class="sl-team-member"><span class="sl-team-name">Maximin Lange</span><span class="sl-team-role">Postdoctoral Researcher</span></div>
+            <div class="sl-team-member"><span class="sl-team-name">Francesca Maher</span><span class="sl-team-role">Statistician</span></div>
+            <div class="sl-team-member"><span class="sl-team-name">Callum Glen</span><span class="sl-team-role">Statistician</span></div>
+            <div class="sl-team-member"><span class="sl-team-name">Oliver Pearson</span><span class="sl-team-role">Statistician</span></div>
+            <div class="sl-team-member"><span class="sl-team-name">Ciel Burges</span><span class="sl-team-role">Statistician</span></div>
+            <div class="sl-team-member"><span class="sl-team-name">Louise MacGregor</span><span class="sl-team-role">Statistician</span></div>
+            <div class="sl-team-member"><span class="sl-team-name">Meredith Martyn</span><span class="sl-team-role">Statistician</span></div>
+            <div class="sl-team-member"><span class="sl-team-name">Kimberley Goldsmith</span><span class="sl-team-role">Statistician</span></div>
+            <div class="sl-team-member"><span class="sl-team-name">Richard Emsley</span><span class="sl-team-role">Professor of Medical Statistics</span></div>
+            <div class="sl-team-member"><span class="sl-team-name">Ben Carter</span><span class="sl-team-role">Professor of Medical Statistics</span></div>
         </div>
     </div>
 
+    <!-- ── Footer ───────────────────────────────────────────────────── -->
+
     <div class="sl-footer">
-        <p>&copy; 2025 SAPAI &middot; King's College London Clinical Trials Unit, IoPPN &middot; <a href="https://github.com/rct-sap-ai/sapai-jama-sap-validation">GitHub</a></p>
+        &copy; 2025 SAPAI &middot; King's College London Clinical Trials Unit, IoPPN &middot; <a href="https://github.com/rct-sap-ai/sapai-jama-sap-validation">GitHub</a>
     </div>
+
 </div>
