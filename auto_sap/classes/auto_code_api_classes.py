@@ -434,6 +434,7 @@ class TrialCreator:
         timepoint_list = self.get_timepoints()
 
         for outcome in outcome_list:
+            position = outcome.get("position", 0)
             measure_data = {
                 "label": outcome['label'],
                 "variable": outcome['variable'],
@@ -450,7 +451,8 @@ class TrialCreator:
                 outcome_variable_list.append({
                     "outcome": measure_id,
                     "timepoint": tp_id,
-                    "primary_outcome": outcome.get('primary_outcome', False)
+                    "primary_outcome": outcome.get('primary_outcome', False),
+                    "position": position,
                 })
 
         updated_outcomes = self.api.put_(endpoint = f"trial/{self.trial_id}/set-outcome-variables", data = outcome_variable_list)
