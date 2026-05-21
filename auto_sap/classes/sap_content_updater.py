@@ -95,11 +95,12 @@ This text is extracted from the protocol and should be used for additional conte
 
 
 Instructions:
-- For outcome, write a single paragraph that includes: specification of the outcome, the variable type, and the timepoints at which it is measured (use timepoint labels, not values).
+- For outcome, write a single paragraph that includes: specification of the outcome, and the timepoints at which it is measured (use timepoint labels, not values).
+- Example format "Outcome, measured using [specific measure scale] (label from database), at [timepoint label], [timepoint label], and [timepoint label]."
 - Write each outcome as a separate paragraph.
-- If there is only one outcome in total, leave secondary_outcome_measures as an empty string.
-- P resent secondary outcomes in the same order as they are given in the protocol extract.
-- Use the additional information to provide a richer description of the outcome measure, but do not contradict the database list above in terms of which outcomes are included. Where it is not obvious, include the label in brackets after defining the outcome.
+- Present outcomes in the order they appear in the database list above.
+- Use the additional information to provide a richer description of the outcome measure, but do not contradict the database list above in terms of which outcomes are included. 
+- Where it is not obvious, include the label in brackets after defining the measure used.
 - For outcomes measured at multiple timepoints, only describe the primary outcome timepoint in the primary outcome section; describe additional timepoints for that outcome in the secondary outcome section.
 - Do not mention assessments at baseline in the outcome description.
 - Do not include any information about the analysis of the outcome.
