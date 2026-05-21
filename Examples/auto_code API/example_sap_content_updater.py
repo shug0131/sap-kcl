@@ -8,8 +8,8 @@ from auto_sap.classes.sap_content_updater import SAPContentUpdater
 
 run_timpoints = False
 run_primary_outcomes = False
-run_secondary_outcomes = True
-run_analysis_methods = False 
+run_secondary_outcomes = False
+run_analysis_methods = True 
 
 
 dev_flag = False

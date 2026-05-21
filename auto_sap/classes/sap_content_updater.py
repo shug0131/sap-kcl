@@ -96,7 +96,7 @@ This text is extracted from the protocol and should be used for additional conte
 
 Instructions:
 - For outcome, write a single paragraph that includes: specification of the outcome, and the timepoints at which it is measured (use timepoint labels, not values).
-- Example format "Outcome, measured using [specific measure scale] (label from database), at [timepoint label], [timepoint label], and [timepoint label]."
+- Example format "Outcome, measured using [specific measure scale] (label from database) at [timepoint label], [timepoint label], and [timepoint label]."
 - Do not include the variable name from the database; only use the label.
 - Write each outcome as a separate paragraph.
 - Present outcomes in the order they appear in the database list above.
@@ -119,9 +119,12 @@ Output the outcome descriptions only, no headers, no markdown."""
             m["id"]: {"title": m.get("title", str(m["id"])), "description": m.get("description", "")}
             for m in methods
         }
+        print("Extracted analyses with method lookup:")
+
+        print(analyses)
         enriched = [
             {
-                "outcome_label": a["label"],
+                "outcome_label": a["outcome_label"],
                 "timepoints": a["timepoints"],
                 "method": method_lookup.get(a["method"], {}).get("title", str(a["method"])),
                 "method_description": method_lookup.get(a["method"], {}).get("description", ""),
@@ -192,7 +195,7 @@ Guidelines:
 
     def update_analysis_methods(self, sap_json: dict) -> dict:
         """Regenerate the analysis_methods field in sap_json and return it."""
-        analyses = self.trial_manager.get_processed_analyses()
+        analyses = self.trial_manager.get_processed_analyses_with_labels()
         methods = self.trial_manager.api.get_(endpoint="method")
         print("Generating analysis_methods...")
         sap_json["analysis_methods"] = self._generate_analysis_methods_text(analyses, methods)
